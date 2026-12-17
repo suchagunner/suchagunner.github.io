@@ -4,121 +4,129 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="프론트엔드 개발자 이건호의 포트폴리오. 경력과 개발 기록을 소개합니다.">
-  <meta name="theme-color" content="#f7f7ef">
+  <meta name="theme-color" content="#ffffff">
   <title>이건호 — Frontend Developer</title>
   <link rel="icon" href="/favicon-32x32.png">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
-
-    :root{color-scheme:light;--paper:#f7f7ef;--ink:#151e28;--muted:#475455;--rule:#c5cbc0;--night:#14212b;--lime:#e6fa8c;--mono:'IBM Plex Mono',monospace;--sans:Manrope,'Noto Sans KR',system-ui,sans-serif}
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    @font-face{font-family:'Inter:Light';src:url('https://static.figma.com/font/Inter_1') format('woff2');font-style:normal;font-weight:300;font-display:swap}
+    @font-face{font-family:'Inter:Regular';src:url('https://static.figma.com/font/Inter_1') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+    @font-face{font-family:'Source Code Pro:Medium';src:url('https://static.figma.com/font/SourceCodePro_wght__2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+    :root{color-scheme:light;--paper:#fff;--wash:#f8fafd;--ink:#061b31;--muted:#50617a;--line:#e5edf5;--iris:#533afd;--iris-dark:#4029db;--iris-line:#b9b9f9;--iris-wash:#f3f0ff;--night:#0d1738;--shadow:0 2px 10px #0037700f,0 1px 4px #003b890a;--corner:6px;--sans:'Inter:Regular','Noto Sans KR',system-ui,sans-serif;--light:'Inter:Light','Noto Sans KR',system-ui,sans-serif;--mono:'Source Code Pro:Medium',monospace}
     *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
     a{color:inherit;text-underline-offset:4px}
-    a:focus-visible{outline:3px solid #446a06;outline-offset:4px}
-    h1,h2,h3,p{margin:0}
-    .shell{width:min(1184px,calc(100% - 96px));margin-inline:auto}
-    .mono{font:500 14px/1.4 var(--mono);letter-spacing:.04em}
+    a:focus-visible{outline:3px solid var(--iris);outline-offset:4px}
+    h1,h2,h3,p,figure{margin:0}
+    .shell{width:min(1266px,calc(100% - 64px));margin-inline:auto;padding-inline:16px;border-inline:1px solid var(--line)}
+    .mono{font:500 14px/1.4 var(--mono);letter-spacing:.02em}
     .muted{color:var(--muted)}
-    .skip{position:absolute;top:8px;left:8px;z-index:2;padding:10px 16px;background:var(--lime);transform:translateY(-160%)}
+    .skip{position:absolute;top:8px;left:8px;z-index:2;padding:12px 16px;background:var(--paper);transform:translateY(-160%)}
     .skip:focus{transform:none}
-    .site-header{border-bottom:1px solid var(--rule)}
-    .header-inner,.footer-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .site-header,.bar{border-bottom:1px solid var(--line)}
+    .header-inner,.footer-inner,.bar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+    .bar-inner{min-height:48px;color:var(--muted)}
+    .bar-inner strong{color:var(--ink);font:400 16px var(--sans)}
     .brand,.site-nav a,.footer-inner a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-    .brand{gap:10px;font-weight:800;letter-spacing:-.035em;font-size:19px;white-space:nowrap}
-    .mark{display:grid;place-items:center;width:29px;height:29px;border-radius:5px;background:var(--night);color:var(--lime);font:600 14px var(--mono)}
-    .site-nav{display:flex;align-items:center;gap:clamp(12px,3vw,34px)}
-    .site-nav a{font-size:14px;font-weight:800}
+    .brand{font-size:22px;font-weight:700;letter-spacing:-.055em}
+    .site-nav{display:flex;align-items:center;gap:clamp(10px,3vw,32px);font-size:14px}
     .site-nav a:hover,.brand:hover,.footer-inner a:hover{text-decoration:underline}
-    .hero{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:clamp(28px,5vw,78px);padding-block:68px 72px}
-    .eyebrow,.section-kicker{display:flex;align-items:center;gap:10px;color:var(--muted)}
-    .eyebrow::before{content:'';width:19px;height:1px;background:currentColor}
-    .hero h1{font-size:clamp(52px,7.1vw,104px);line-height:.95;font-weight:800;letter-spacing:-.092em;margin-block:24px}
-    .hero h1 span{display:block}
-    .intro{font-size:clamp(16px,1.35vw,19px);line-height:1.75;color:var(--muted)}
-    .intro strong{color:var(--ink);font-weight:700}
-    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:27px}
-    .button{display:inline-flex;align-items:center;gap:15px;padding:10px 16px;min-height:46px;border:1px solid var(--ink);border-radius:5px;text-decoration:none;font-size:14px;font-weight:800}
-    .button.primary{background:var(--lime)}
-    .button:hover{background:var(--night);color:var(--lime)}
-    .diagram{margin:0;min-width:0;background:var(--night);color:#ebf3e8;border-radius:9px;border:1px solid #263943;overflow:hidden}
-    .diagram-head,.diagram-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 20px;color:#c6d4cb}
-    .diagram-head{border-bottom:1px solid #354751}
-    .diagram-foot{border-top:1px solid #354751;flex-wrap:wrap}
-    .diagram svg{display:block;width:100%;height:auto;background-color:var(--night)}
-    .signal{display:inline-flex;align-items:center;gap:8px;color:var(--lime)}
-    .signal::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
-    .work,.writing{border-top:1px solid var(--rule);padding-block:38px 64px}
-    .section-heading{display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px;margin-bottom:26px}
-    h2{font-size:clamp(36px,5vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.075em;margin-top:8px}
-    .experience{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
-    .experience li{display:grid;grid-template-columns:42px minmax(170px,1fr) minmax(0,1.2fr) minmax(146px,auto);gap:16px;align-items:start;padding:23px 16px;border-bottom:1px solid var(--rule)}
-    .experience li:first-child{background:#edf0df}
-    .experience .number,.period{padding-top:7px}
-    .experience h3{font-size:clamp(23px,2.5vw,31px);line-height:1.13;letter-spacing:-.04em;font-weight:800}
-    .experience p{font-size:15px;color:var(--muted);padding-top:4px}
-    .period{color:var(--muted);text-align:right}
-    .badge{display:inline-flex;margin-top:9px;align-items:center;gap:6px;background:var(--lime);color:var(--ink);padding:3px 8px;border-radius:4px;font-size:12px;font-weight:800;white-space:nowrap}
-    .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#40560e}
-    .writing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .post{display:grid;gap:13px;min-height:126px;border:1px solid var(--rule);border-radius:6px;padding:17px 18px;text-decoration:none}
-    .post:hover{border-color:var(--ink);background:#edf0df}
-    .post span:first-child,.post span:last-child{display:flex;justify-content:space-between;gap:8px}
-    .post strong{font-size:18px}
-    .site-footer{border-top:1px solid var(--rule)}
-    @media(max-width:900px){.shell{width:calc(100% - 56px)}.hero{gap:25px;padding-block:52px}.experience li{grid-template-columns:30px minmax(132px,1fr) minmax(0,1.2fr) minmax(118px,auto);padding-inline:10px;gap:10px}}
-    @media(max-width:690px){.shell{width:calc(100% - 36px)}.header-inner,.footer-inner{min-height:64px}.brand{font-size:16px;gap:7px}.site-nav{gap:13px}.hero{grid-template-columns:1fr;gap:32px;padding-block:40px}.hero h1{font-size:clamp(49px,12.5vw,76px);margin-block:19px}.diagram-head,.diagram-foot{padding:12px 14px}.work,.writing{padding-block:27px 42px}.section-heading{margin-bottom:19px}.section-heading .section-aside{display:none}.experience li{grid-template-columns:28px minmax(0,1fr);column-gap:9px;row-gap:6px;padding:17px 8px}.experience li>p,.experience .period{grid-column:2}.experience .period{text-align:left;padding-top:0}.writing-grid{grid-template-columns:1fr}.post{min-height:96px}}
+    .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:16px;padding-block:24px 48px}
+    .hero-copy{padding:24px 32px 24px 0;max-width:544px}
+    .eyebrow,.section-kicker{color:var(--iris-dark);margin-bottom:12px}
+    h1,h2{font:300 32px/1.1 var(--light);letter-spacing:-.02em;text-wrap:balance}
+    .intro{margin-top:16px;font:300 20px/1.4 var(--light);letter-spacing:-.01em;color:var(--muted)}
+    .intro strong{font:400 20px/1.4 var(--sans);color:var(--ink)}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+    .button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 24px;border:1px solid var(--iris-line);border-radius:4px;color:var(--iris-dark);text-decoration:none}
+    .button.primary{background:var(--iris);border-color:var(--iris);color:var(--paper)}
+    .button:hover{background:var(--iris-wash)}
+    .button.primary:hover{background:var(--iris-dark)}
+    .showcase{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center;aspect-ratio:608/512;padding:clamp(18px,4vw,64px);overflow:hidden;border-radius:var(--corner);background:linear-gradient(135deg,#f0c3fd,var(--iris))}
+    .showcase-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+    .stack{display:grid;gap:16px;min-width:0}
+    .preview-card{display:grid;gap:10px;align-content:start;padding:16px;min-height:124px;border-radius:var(--corner);background:var(--paper);box-shadow:var(--shadow)}
+    .preview-card .mono{font-size:12px;color:var(--muted)}
+    .preview-card strong{font-size:18px;font-weight:600;letter-spacing:-.02em}
+    .preview-card p{font-size:14px;color:var(--muted)}
+    .preview-card.profile{min-height:164px}
+    .profile-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--iris-line);border-radius:4px;background:var(--iris-wash);color:var(--iris-dark);font:500 16px var(--mono)}
+    .current-date{padding:7px 8px;border-radius:4px;background:var(--iris);color:var(--paper);font:500 14px/1.4 var(--mono);text-align:center}
+    .preview-card .tags{display:flex;gap:6px;flex-wrap:wrap}
+    .tag,.badge{display:inline-flex;width:fit-content;align-items:center;padding:3px 8px;border-radius:4px;background:var(--iris-wash);color:var(--iris-dark);font-size:12px;font-weight:600}
+    .work,.writing{border-block-start:1px solid var(--line)}
+    .work{background:var(--wash)}
+    .section-inner{padding-block:clamp(48px,7vw,96px)}
+    .section-heading{margin-bottom:clamp(24px,4vw,48px)}
+    .section-heading h2 span{color:var(--muted)}
+    .experience,.writing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .experience{list-style:none;padding:0;margin:0}
+    .experience li{display:grid;align-content:start;justify-items:start;gap:8px;padding-right:16px}
+    .experience h3{font:400 16px/1.4 var(--sans)}
+    .experience p,.period{font-size:16px;line-height:1.4;color:var(--muted)}
+    .experience-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid #d6d9fc;border-radius:4px;margin-bottom:8px}
+    .period{font-variant-numeric:tabular-nums}
+    .job-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .post{display:grid;gap:10px;min-height:144px;border:1px solid var(--line);border-top:4px solid var(--iris);border-radius:var(--corner);padding:22px 16px;text-decoration:none;box-shadow:var(--shadow)}
+    .post:hover{background:var(--wash)}
+    .post-label{display:flex;justify-content:space-between;gap:8px;color:var(--iris-dark)}
+    .post strong{font-size:16px;font-weight:600}
+    .post p{font-size:14px;color:var(--muted)}
+    .site-footer{background:var(--night);color:var(--paper)}
+    .site-footer a:focus-visible{outline-color:var(--paper)}
+    .site-footer .shell{border-color:#33416c}
+    @media(max-width:840px){.shell{width:calc(100% - 40px)}.showcase{padding:18px}.hero-copy{padding-right:16px}}
+    @media(max-width:690px){.shell{width:calc(100% - 24px);padding-inline:12px}.brand{font-size:18px}.hero{grid-template-columns:1fr;gap:24px;padding-block:24px 36px}.hero-copy{padding-block:12px 0}.showcase{aspect-ratio:auto;min-height:320px}.experience,.writing-grid{grid-template-columns:1fr;gap:24px}.experience li+li{padding-top:20px;border-top:1px solid var(--line)}.post{min-height:auto}.footer-inner{flex-wrap:wrap}}
+    @media(max-width:380px){.showcase{padding:12px;gap:8px}.stack{gap:8px}.preview-card{padding:11px}.site-nav{gap:8px}}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 바로가기</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="/" aria-label="such a gunner 홈"><span class="mark" aria-hidden="true">&gt;_</span>such a gunner</a>
+      <a class="brand" href="/" aria-label="such a gunner 홈">such a gunner</a>
       <nav class="site-nav" aria-label="주 메뉴"><a href="#work">경력</a><a href="/log/">Log</a><a href="https://suchagunner.github.io/TIL">TIL <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
-  <main class="shell" id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow mono">GEONHO LEE / PORTFOLIO</p>
-        <h1 id="hero-title" lang="en"><span>Frontend</span><span>Developer.</span></h1>
+  <main id="main" tabindex="-1">
+    <div class="bar"><div class="shell bar-inner"><strong lang="en">Portfolio</strong><span class="mono" lang="en">GEONHO LEE</span></div></div>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow mono" lang="en">FRONTEND ENGINEERING</p>
+        <h1 id="hero-title" lang="en">Frontend developer<br>Geonho Lee</h1>
         <p class="intro"><strong>프론트엔드 개발자 이건호입니다.</strong><br>커머스 서비스와 운영에 필요한 도구를 만들어 왔습니다.</p>
-        <div class="actions"><a class="button primary" href="#work">경력 보기 <span aria-hidden="true">↓</span></a><a class="button" href="#writing">개발 기록 <span aria-hidden="true">↓</span></a></div>
+        <div class="actions"><a class="button primary" href="#work">경력 보기 <span aria-hidden="true">›</span></a><a class="button" href="#writing">개발 기록</a></div>
       </div>
-      <figure class="diagram">
-        <div class="diagram-head mono"><span>FIG. 01 / FRONTEND</span><span aria-hidden="true">+ + +</span></div>
-        <svg viewBox="0 0 480 284" fill="none" aria-hidden="true" focusable="false">
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#293e48" stroke-width="1"/></pattern></defs>
-          <path d="M0 0H480V284H0z" fill="url(#grid)"/>
-          <path d="M22 60h54m-27-10v20m358 154h52m-26-10v20M237 0v284" stroke="#465e68" stroke-dasharray="4 5"/>
-          <path d="m84 163 156-72 156 72-156 72z" fill="#203841" stroke="#81a497" stroke-width="1.5"/>
-          <path d="m84 133 156-72 156 72-156 72z" fill="#294149" stroke="#a0bd9e" stroke-width="1.5"/>
-          <path d="m84 103 156-72 156 72-156 72z" fill="#344b47" stroke="#e6fa8c" stroke-width="2"/>
-          <path d="m118 104 122-56 122 56-122 56zM157 122l122-56m-83 74 122-56m-83 74 122-56m-200-16 122 56m-83-74 122 56m-83-74 122 56" stroke="#809a73"/>
-          <path d="m178 103 25-12 21 10 30-14 36 17" stroke="#e6fa8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="178" cy="103" r="4" fill="#e6fa8c"/><circle cx="290" cy="104" r="4" fill="#e6fa8c"/>
-          <path d="M84 103v60m312-60v60m-156 12v60M84 163H54l-18 18h-8m368-48h28l17-17h12" stroke="#a0bd9e" stroke-dasharray="4 5"/>
-          <circle cx="28" cy="181" r="4" fill="#e6fa8c"/><circle cx="453" cy="116" r="4" fill="#e6fa8c"/>
-          <text x="22" y="258" fill="#c6d4cb" font-family="monospace" font-size="15">UI / SYSTEMS</text>
-          <text x="384" y="258" fill="#c6d4cb" font-family="monospace" font-size="15">01—03</text>
-        </svg>
-        <figcaption class="diagram-foot mono"><span>CURRENT / COUPANG</span><span class="signal">SINCE 2024.04</span></figcaption>
-      </figure>
+      <div class="showcase" aria-label="포트폴리오 요약">
+        <img class="showcase-art" src="/static/stripe-checkout/c1861aa086f3655e.png" width="1216" height="1024" alt="">
+        <div class="stack">
+          <div class="preview-card profile"><span class="profile-icon" aria-hidden="true">GL</span><span class="mono" lang="en">PROFILE</span><strong>이건호</strong><p lang="en">Frontend Developer</p></div>
+          <div class="preview-card"><span class="mono" lang="en">FOCUS</span><strong>커머스와 운영 도구</strong><div class="tags"><span class="tag" lang="en">Commerce</span><span class="tag" lang="en">Admin</span></div></div>
+        </div>
+        <div class="stack">
+          <div class="preview-card"><span class="mono" lang="en">CURRENT ROLE</span><strong lang="en">Coupang</strong><span class="current-date"><time datetime="2025-04">2025.04</time> — 현재</span></div>
+          <div class="preview-card"><span class="mono" lang="en">WRITING</span><strong lang="en">Log &amp; TIL</strong><p>개발하면서 배운 것과 일에 대한 기록</p></div>
+        </div>
+      </div>
     </section>
     <section id="work" class="work" aria-labelledby="work-title">
-      <div class="section-heading"><div><p class="section-kicker mono">01 / EXPERIENCE</p><h2 id="work-title" lang="en">Work history.</h2></div><p class="section-aside mono muted">RECENT → EARLIER</p></div>
-      <ol class="experience">
-        <li><span class="number mono muted" aria-hidden="true">01</span><div><h3 lang="en">Coupang</h3><span class="badge">재직 중</span></div><p>쿠팡 · 프론트엔드 개발</p><div class="period mono"><time datetime="2025-04">2025.04</time> — 현재</div></li>
-        <li><span class="number mono muted" aria-hidden="true">02</span><div><h3 lang="en">Kurly</h3></div><p>커머스 어드민, CMS 및 WYSIWYG 에디터 개발</p><div class="period mono"><time datetime="2022-08">2022.08</time> 입사 · 이전 경력</div></li>
-        <li><span class="number mono muted" aria-hidden="true">03</span><div><h3>블루웨일컴퍼니</h3></div><p>짐 보관 예약 서비스 LugStay 및 공간 매칭 서비스 UHOO 개발</p><div class="period mono"><time datetime="2020-02">2020.02</time> — <time datetime="2022-05">2022.05</time></div></li>
-      </ol>
+      <div class="shell section-inner">
+        <div class="section-heading"><p class="section-kicker mono" lang="en">01 / EXPERIENCE</p><h2 id="work-title">경력 <span lang="en">/ Work history</span></h2></div>
+        <ol class="experience">
+          <li><span class="experience-icon"><img src="/static/stripe-checkout/6e0a5603cacb8f40.svg" width="24" height="24" alt=""></span><div class="job-name"><h3 lang="en">Coupang</h3><span class="badge">재직 중</span></div><p>쿠팡 · 프론트엔드 개발</p><div class="period"><time datetime="2025-04">2025.04</time> — 현재</div></li>
+          <li><span class="experience-icon"><img src="/static/stripe-checkout/8da8ad9e28a51bc1.svg" width="24" height="24" alt=""></span><h3 lang="en">Kurly</h3><p>커머스 어드민, CMS 및 WYSIWYG 에디터 개발</p><div class="period"><time datetime="2022-08">2022.08</time> 입사 · 이전 경력</div></li>
+          <li><span class="experience-icon"><img src="/static/stripe-checkout/7151fa5464a12eb6.svg" width="24" height="24" alt=""></span><h3>블루웨일컴퍼니</h3><p>짐 보관 예약 서비스 LugStay 및 공간 매칭 서비스 UHOO 개발</p><div class="period"><time datetime="2020-02">2020.02</time> — <time datetime="2022-05">2022.05</time></div></li>
+        </ol>
+      </div>
     </section>
     <section id="writing" class="writing" aria-labelledby="writing-title">
-      <div class="section-heading"><div><p class="section-kicker mono">02 / WRITING</p><h2 id="writing-title" lang="en">Notes &amp; logs.</h2></div></div>
-      <div class="writing-grid">
-        <a class="post" href="/log/46860fd0-5dd9-5525-b016-c2dfc52668f7/"><span class="mono muted">LOG <span aria-hidden="true">↗</span></span><strong>2022 회고</strong></a>
-        <a class="post" href="/log/3a65e9be-2e20-5b72-8b98-6d2850b40dce/"><span class="mono muted">LOG <span aria-hidden="true">↗</span></span><strong>나의 이직</strong></a>
-        <a class="post" href="https://suchagunner.github.io/TIL"><span class="mono muted">TIL <span aria-hidden="true">↗</span></span><strong>Today I Learned</strong></a>
+      <div class="shell section-inner">
+        <div class="section-heading"><p class="section-kicker mono" lang="en">02 / WRITING</p><h2 id="writing-title">개발 기록 <span lang="en">/ Notes &amp; logs</span></h2></div>
+        <div class="writing-grid">
+          <a class="post" href="/log/46860fd0-5dd9-5525-b016-c2dfc52668f7/"><span class="post-label mono">LOG <span aria-hidden="true">↗</span></span><strong>2022 회고</strong><p>한 해를 돌아보며 남긴 기록</p></a>
+          <a class="post" href="/log/3a65e9be-2e20-5b72-8b98-6d2850b40dce/"><span class="post-label mono">LOG <span aria-hidden="true">↗</span></span><strong>나의 이직</strong><p>이직 과정에서의 생각과 경험</p></a>
+          <a class="post" href="https://suchagunner.github.io/TIL"><span class="post-label mono">TIL <span aria-hidden="true">↗</span></span><strong lang="en">Today I Learned</strong><p>공부하며 정리한 개발 노트</p></a>
+        </div>
       </div>
     </section>
   </main>
