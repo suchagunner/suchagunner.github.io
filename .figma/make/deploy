@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Package the checked-in Gatsby export without rebuilding or touching its files.
+rm -rf -- dist
+mkdir -- dist
+git ls-files -z -- '*.html' '*.js' '*.js.map' '*.js.LICENSE.txt' '*.css' '*.png' '*.gif' '*.webmanifest' chunk-map.json 404 icons log page-data static til '~partytown' |
+  tar --null -T - -cf - |
+  tar -xf - -C dist
+test -f dist/index.html
+exec figma make deploy --build-dir dist

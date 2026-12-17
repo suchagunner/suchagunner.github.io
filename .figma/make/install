@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+# The imported Gatsby site is already built and has no project dependencies.
+exit 0
